@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>💸 Expense Tracker</h1>
+      <p class="subtitle">Keep tabs on where your money goes</p>
+    </header>
+
+    <div class="balance-card">
+      <div class="balance-item income">
+        <span class="label">Income</span>
+        <span class="amount" id="total-income">+₹0</span>
+      </div>
+      <div class="divider"></div>
+      <div class="balance-item total">
+        <span class="label">Balance</span>
+        <span class="amount" id="balance">₹0</span>
+      </div>
+      <div class="divider"></div>
+      <div class="balance-item expense">
+        <span class="label">Expenses</span>
+        <span class="amount" id="total-expense">-₹0</span>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2>Add Transaction</h2>
+      <div class="form-group">
+        <label for="desc">Description</label>
+        <input type="text" id="desc" placeholder="e.g. Groceries, Salary..." />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="amount">Amount (₹)</label>
+          <input type="number" id="amount" placeholder="0.00" min="0" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label for="type">Type</label>
+          <select id="type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="food">🍔 Food</option>
+            <option value="transport">🚌 Transport</option>
+            <option value="shopping">🛍️ Shopping</option>
+            <option value="health">💊 Health</option>
+            <option value="entertainment">🎬 Entertainment</option>
+            <option value="salary">💼 Salary</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+      </div>
+      <button id="add-btn" onclick="addTransaction()">Add Transaction</button>
+    </div>
+
+    <div class="list-section">
+      <div class="list-header">
+        <h2>Transactions</h2>
+        <div class="filter-group">
+          <select id="filter-type" onchange="renderList()">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+      </div>
+      <ul id="transaction-list"></ul>
+      <p id="empty-msg" class="empty">No transactions yet. Add one above!</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

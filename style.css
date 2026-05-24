@@ -1,0 +1,279 @@
+/* ===========================
+   Base & Reset
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* ===========================
+   Layout
+=========================== */
+.wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 1.8rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+header .subtitle {
+  color: #6b7280;
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+/* ===========================
+   Balance Card
+=========================== */
+.balance-card {
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.6rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(26, 26, 46, 0.2);
+}
+
+.balance-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.balance-item .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.balance-item .amount {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.balance-item.income .amount { color: #4ade80; }
+.balance-item.expense .amount { color: #f87171; }
+.balance-item.total .amount { color: #fff; }
+
+.divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ===========================
+   Form Section
+=========================== */
+.form-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.form-section h2,
+.list-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  color: #1a1a2e;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  background: #f9fafb;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6366f1;
+  background: #fff;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+#add-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #6366f1;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#add-btn:hover { background: #4f46e5; }
+#add-btn:active { transform: scale(0.98); }
+
+/* ===========================
+   Transaction List
+=========================== */
+.list-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.8rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.list-header h2 { margin-bottom: 0; }
+
+#filter-type {
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #374151;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+#transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #f9fafb;
+  border-left: 4px solid transparent;
+  animation: slideIn 0.25s ease;
+}
+
+#transaction-list li.income { border-left-color: #4ade80; }
+#transaction-list li.expense { border-left-color: #f87171; }
+
+.txn-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.txn-desc {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.txn-meta {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.txn-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.txn-amount {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+li.income .txn-amount { color: #16a34a; }
+li.expense .txn-amount { color: #dc2626; }
+
+.del-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #d1d5db;
+  transition: color 0.2s;
+  padding: 2px 4px;
+}
+
+.del-btn:hover { color: #ef4444; }
+
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+}
+
+/* ===========================
+   Animation
+=========================== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 500px) {
+  .form-row { flex-direction: column; }
+  .balance-card { padding: 1.2rem 1rem; }
+  .balance-item .amount { font-size: 1.05rem; }
+}
